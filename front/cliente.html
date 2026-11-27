@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmacias Ceibo · Cliente</title>
+<style>
+:root{--teal:#0F766E;--tealo:#0B5A53;--bg:#F6F4EF;--linea:#E4E0D6;--tinta:#1B1B1A;--gris:#5B5A55}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tinta);min-height:100vh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+.barra{background:var(--tinta);color:#fff;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px}
+.barra b{font-size:15px;margin-right:12px}.barra a{color:#D8D4C8;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:600}.barra a[aria-current=page]{background:#fff;color:var(--tinta)}.barra b{font-size:15px}.barra span{color:#D8D4C8;font-size:14px}.barra button{margin-left:auto}
+button,input{font:inherit}
+button{min-height:44px;border-radius:10px;border:1px solid #C9C4B6;background:#fff;color:var(--tinta);padding:0 16px;cursor:pointer}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+.barra button{min-height:36px;background:transparent;border-color:#6b6a64;color:#fff}
+input[type=text]{min-height:44px;border-radius:10px;border:1px solid #C9C4B6;padding:0 14px;width:100%;background:#fff}
+:focus-visible{outline:3px solid #0F766E;outline-offset:2px}
+.centro{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.tarjeta{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:28px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px}
+.tarjeta h1{margin:0;font-size:22px}.tarjeta p{margin:0;color:var(--gris)}
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.modos button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.campo{display:flex;flex-direction:column;gap:6px}.campo label{font-weight:600;font-size:13px}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--gris)}.check input{margin-top:3px;width:18px;height:18px}
+.error{color:#9B1C1C;background:#FDECEC;border-radius:10px;padding:10px 12px}
+.aviso{color:#6B4A00;background:#FFF4D6;border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 16px 0}
+#chat{flex:1;display:grid;grid-template-columns:1fr 440px;min-height:0}
+.conv{display:flex;flex-direction:column;min-height:0;height:calc(100vh - 56px)}
+#log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.b{max-width:75%;padding:11px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.b.a{align-self:flex-start;background:#fff;border:1px solid var(--linea);border-bottom-left-radius:4px}
+.b.c{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.b.e{align-self:center;background:#FDECEC;color:#9B1C1C;font-size:13px}
+.prod{margin-top:10px;border:1px solid var(--linea);border-radius:12px;padding:10px 12px;background:#FBFAF6;display:flex;gap:12px;align-items:center;white-space:normal}
+.prod .t{flex:1}.prod .n{font-weight:600}.prod .d{color:var(--gris);font-size:12px}
+.chip{background:var(--teal);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.chip.g{background:#E6E2D6;color:var(--tinta)}
+.escribiendo{display:flex;gap:5px;padding:14px 16px}.escribiendo i{width:7px;height:7px;border-radius:50%;background:#A8A397;animation:p 1s infinite}
+.escribiendo i:nth-child(2){animation-delay:.15s}.escribiendo i:nth-child(3){animation-delay:.3s}
+@keyframes p{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.escribiendo i{animation:none}}
+#form{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--linea);background:#fff}
+.sr{position:absolute;left:-9999px}
+aside{background:#fff;border-left:1px solid var(--linea);padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;height:calc(100vh - 56px)}
+aside h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.lin{display:flex;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--linea)}
+.lin small{color:var(--gris);display:block}.lin>div{min-width:0}.lin b{white-space:nowrap}
+.tot{display:flex;justify-content:space-between}.tot.f{font-size:18px;font-weight:700;border-top:2px solid var(--tinta);padding-top:8px}
+.vacio{border:1px dashed #C9C4B6;border-radius:10px;padding:14px;color:var(--gris)}
+details{font-size:13px;color:var(--gris)}summary{cursor:pointer;min-height:32px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:10px;font-size:11px;color:var(--tinta);max-height:260px;overflow:auto}
+@media (max-width:800px){#chat{grid-template-columns:1fr}.conv,aside{height:auto}.conv{height:70vh}.b{max-width:90%}}
+</style>
+</head>
+<body>
+<header class="barra"><b>Farmacias Ceibo</b><a href="/">← Cambiar de rol</a><span id="quien"></span><button id="salir" hidden>Salir</button></header>
+
+<main id="entrada" class="centro">
+  <form id="alta" class="tarjeta" novalidate>
+    <h1>¡Hola! ¿Cómo te registramos?</h1>
+    <p>Elegí una opción para empezar a chatear con el asistente. Es una demo: no escribas datos personales reales.</p>
+    <div class="modos" role="group" aria-label="Tipo de cliente">
+      <button type="button" data-modo="existente" aria-pressed="true">Ya soy cliente</button>
+      <button type="button" data-modo="nuevo" aria-pressed="false">Soy nuevo</button>
+      <button type="button" data-modo="no_recuerdo" aria-pressed="false">No me acuerdo</button>
+    </div>
+    <div class="campo" id="f-numero"><label for="numero">Tu número de cliente</label><input type="text" id="numero" placeholder="Por ejemplo, C9001" autocomplete="off"></div>
+    <div class="campo" id="f-nombre" hidden><label for="nombre">Tu nombre</label><input type="text" id="nombre" maxlength="40" autocomplete="given-name"></div>
+    <label class="check" id="f-aviso" hidden><input type="checkbox" id="acepta"><span>Quiero que me avisen cuando se me termine un producto que compro seguido.</span></label>
+    <p id="nota" hidden>Si ya eras cliente, el descuento de primera compra se verifica al retirar.</p>
+    <div id="err" class="error" role="alert" hidden></div>
+    <button class="pri" id="empezar" type="submit">Empezar</button>
+  </form>
+</main>
+
+<main id="chat" hidden>
+  <section class="conv">
+    <div id="avisoverif" class="aviso" hidden>Te registramos como cliente nuevo. Si ya eras cliente, el descuento de primera compra se verifica al retirar.</div>
+    <div id="log" role="log" aria-live="polite" aria-label="Conversación"></div>
+    <form id="form"><label class="sr" for="texto">Tu mensaje</label><input type="text" id="texto" maxlength="500" autocomplete="off" placeholder="Escribí tu mensaje…"><button class="pri" id="enviar" type="submit">Enviar</button></form>
+  </section>
+  <aside>
+    <h2>Tu carrito</h2>
+    <div id="lineas"></div>
+    <div id="totales"></div>
+    <button class="pri" id="comprar" disabled>Comprar</button>
+    <div id="errcompra" class="error" role="alert" hidden></div>
+    <details id="detalles" hidden><summary>Detalles técnicos</summary>
+      <pre id="tecnico">Todavía no hay datos.</pre>
+      <button id="reiniciar" type="button">Reiniciar clientes de la demo</button>
+    </details>
+  </aside>
+</main>
+
+<main id="listo" class="centro" hidden>
+  <section class="tarjeta">
+    <h1>¡Gracias por tu compra!</h1>
+    <p id="pedido"></p>
+    <div id="resumen"></div>
+    <p>Es una simulación: no se realizó ningún cobro.</p>
+    <button class="pri" id="nueva">Nueva conversación</button>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const dinero = n => '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const oracion = s => s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '';
+const TIPOS = { reposicion: 'Reposición', sustituto: 'Alternativa', complemento: 'Para acompañar' };
+let sesion = null, modo = 'existente';
+
+async function api(ruta, cuerpo, metodo) {
+  const r = await fetch(ruta, { method: metodo || (cuerpo !== undefined ? 'POST' : 'GET'), headers: { 'Content-Type': 'application/json' }, body: cuerpo !== undefined ? JSON.stringify(cuerpo) : undefined });
+  let datos = null; try { datos = await r.json(); } catch (e) {}
+  if (!r.ok) {
+    const d = datos && datos.detail;
+    throw new Error(typeof d === 'string' ? d : 'Revisá los datos e intentá de nuevo.');
+  }
+  return datos;
+}
+const mostrar = pantalla => ['entrada', 'chat', 'listo'].forEach(p => $(p).hidden = p !== pantalla);
+
+/* ---- entrada ---- */
+function elegirModo(m) {
+  modo = m;
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === m));
+  $('f-numero').hidden = m !== 'existente';
+  $('f-nombre').hidden = $('f-aviso').hidden = m === 'existente';
+  $('nota').hidden = m !== 'no_recuerdo';
+  $('err').hidden = true;
+}
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => elegirModo(b.dataset.modo));
+
+$('alta').onsubmit = async e => {
+  e.preventDefault();
+  const err = $('err'); err.hidden = true;
+  const cuerpo = { modo };
+  if (modo === 'existente') {
+    cuerpo.cliente_id = $('numero').value.trim();
+    if (!cuerpo.cliente_id) { err.textContent = 'Escribí tu número de cliente.'; err.hidden = false; return; }
+  } else {
+    cuerpo.nombre = $('nombre').value.trim();
+    cuerpo.acepta_contacto = $('acepta').checked;
+    if (!cuerpo.nombre) { err.textContent = 'El nombre es obligatorio.'; err.hidden = false; return; }
+  }
+  $('empezar').disabled = true; $('empezar').textContent = 'Abriendo…';
+  try {
+    const d = await api('/api/en-vivo/iniciar', cuerpo);
+    sesion = d.sesion_id;
+    $('quien').textContent = d.cliente.nombre;
+    $('salir').hidden = false;
+    $('avisoverif').hidden = !d.aviso_verificacion;
+    $('log').replaceChildren();
+    mostrar('chat');
+    agente(d);
+    $('texto').focus();
+  } catch (x) { err.textContent = x.message; err.hidden = false; }
+  $('empezar').disabled = false; $('empezar').textContent = 'Empezar';
+};
+
+/* ---- chat ---- */
+function burbuja(clase, texto) { const b = el('div', 'b ' + clase, texto); $('log').append(b); $('log').scrollTop = $('log').scrollHeight; return b; }
+
+function agente(d) {
+  const b = burbuja('a', d.texto);
+  (d.tarjetas || []).forEach(t => {
+    const p = el('div', 'prod'), x = el('div', 't');
+    x.append(el('div', 'n', oracion(t.descripcion)), el('div', 'd', oracion(t.marca) + ' · ' + dinero(t.precio)));
+    p.append(x);
+    p.append(t.en_stock ? el('span', 'chip', TIPOS[t.tipo] || 'Producto') : el('span', 'chip g', 'Sin stock'));
+    b.append(p);
+  });
+  $('log').scrollTop = $('log').scrollHeight;
+  pintarCarrito(d.carrito);
+  $('tecnico').textContent = JSON.stringify(d.tecnico, null, 2);
+}
+
+function pintarCarrito(c) {
+  const l = $('lineas'), t = $('totales');
+  l.replaceChildren(); t.replaceChildren();
+  $('comprar').disabled = !c.lineas.length;
+  if (!c.lineas.length) { l.append(el('div', 'vacio', 'Todavía no agregaste nada. Se llena cuando confirmás un producto.')); return; }
+  c.lineas.forEach(x => {
+    const fila = el('div', 'lin'), izq = el('div');
+    izq.append(el('div', '', oracion(x.descripcion)));
+    izq.append(el('small', '', x.cantidad + ' × ' + dinero(x.precio_unitario) + (x.descuento_pct ? ' · −' + x.descuento_pct + ' %' : '')));
+    fila.append(izq, el('b', '', dinero(x.total)));
+    l.append(fila);
+  });
+  const fila = (txt, valor, cls) => { const f = el('div', 'tot ' + (cls || '')); f.append(el('span', '', txt), el('span', '', valor)); t.append(f); };
+  fila('Subtotal', dinero(c.subtotal));
+  if (c.descuento > 0) fila('Descuento', '−' + dinero(c.descuento));
+  fila('Total', dinero(c.total), 'f');
+}
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const texto = $('texto').value.trim();
+  if (!texto || !sesion) return;
+  $('texto').value = ''; $('texto').disabled = $('enviar').disabled = true;
+  burbuja('c', texto);
+  const esc = burbuja('a escribiendo', ''); esc.setAttribute('aria-label', 'El asistente está escribiendo');
+  esc.append(el('i'), el('i'), el('i'));
+  try { agente(await api('/api/en-vivo/' + sesion + '/mensaje', { texto })); }
+  catch (x) { burbuja('e', 'No pudimos responder ahora. Probá de nuevo.'); $('texto').value = texto; }
+  esc.remove();
+  $('texto').disabled = $('enviar').disabled = false; $('texto').focus();
+};
+
+$('comprar').onclick = async () => {
+  $('errcompra').hidden = true; $('comprar').disabled = true;
+  try {
+    const r = await api('/api/en-vivo/' + sesion + '/comprar', {});
+    sesion = null;
+    $('pedido').textContent = 'Tu pedido es el ' + r.pedido + '.';
+    const res = $('resumen'); res.replaceChildren();
+    r.lineas.forEach(x => { const f = el('div', 'tot'); f.append(el('span', '', x.cantidad + ' × ' + oracion(x.descripcion)), el('span', '', dinero(x.total))); res.append(f); });
+    const tot = el('div', 'tot f'); tot.append(el('span', '', 'Total'), el('span', '', dinero(r.total))); res.append(tot);
+    $('salir').hidden = true; mostrar('listo');
+  } catch (x) { $('errcompra').textContent = x.message; $('errcompra').hidden = false; $('comprar').disabled = false; }
+};
+
+async function terminar() { if (sesion) { try { await api('/api/en-vivo/' + sesion, undefined, 'DELETE'); } catch (e) {} } location.reload(); }
+$('salir').onclick = terminar;
+$('nueva').onclick = () => location.reload();
+$('reiniciar').onclick = async () => { try { await api('/api/demo/reiniciar', {}); } catch (e) {} location.reload(); };
+if (new URLSearchParams(location.search).has('detalle')) $('detalles').hidden = false;
+</script>
+</body>
+</html>

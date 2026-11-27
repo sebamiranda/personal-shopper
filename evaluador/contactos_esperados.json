@@ -1,0 +1,15 @@
+[
+  {"fecha": "2026-10-05", "cliente_id": "C0001", "skus": ["S1150"]},
+  {"fecha": "2026-10-06", "cliente_id": "C0001", "skus": ["S1153"]},
+  {"fecha": "2026-10-11", "cliente_id": "C0001", "skus": []},
+  {"fecha": "2026-10-14", "cliente_id": "C0001", "skus": ["S1131"]},
+  {"fecha": "2026-10-05", "cliente_id": "C0013", "skus": ["S1143", "S1151", "S1169"]},
+  {"fecha": "2026-10-09", "cliente_id": "C0016", "skus": []},
+  {"fecha": "2026-10-08", "cliente_id": "C0041", "skus": []},
+  {"fecha": "2026-10-05", "cliente_id": "C9999", "skus": []},
+  {"fecha": "2026-10-07", "cliente_id": "C9029", "skus": []},
+  {"fecha": "2026-10-12", "cliente_id": "C9029", "skus": []},
+  {"fecha": "2026-10-13", "cliente_id": "C9029", "skus": ["S1066"]},
+  {"fecha": "2026-10-10", "cliente_id": "C9012", "skus": ["S1159"]},
+  {"fecha": "2026-10-13", "cliente_id": "C9012", "skus": []}
+]

@@ -1,0 +1,5 @@
+Reglas del chat en vivo (Farmacias Ceibo). Se suman a las reglas de la casa solo en las conversaciones en vivo; las conversaciones de reposición no las reciben.
+
+Conversación iniciada por el cliente. Cuando el cliente escribe por su cuenta no hay un producto por terminar: el asistente lo saluda por su nombre y le pregunta qué necesita. Busca el producto por nombre; si hay varios parecidos pregunta cuál, y si no existe lo dice. Todo lo demás (confirmación, medicamentos, sustitutos, complementos, preferencias y descuentos) rige igual que en las reglas de la casa.
+
+Cliente nuevo. Quien se registra en la conversación tiene un descuento de primera compra (descuento_primera_compra en parametros.yaml) en todos los productos que no sean medicamentos ni leches infantiles. El asistente se lo cuenta una sola vez, al saludarlo, y no tiene que pedirlo: el sistema lo aplica a cada producto que el cliente agrega al carrito. No se acumula con el descuento por segmento y se usa una sola vez: queda gastado cuando el cliente finaliza la compra.

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmacias Ceibo · Administración</title>
+<style>
+:root{--teal:#0F766E;--bg:#F6F4EF;--linea:#E4E0D6;--tinta:#1B1B1A;--gris:#5B5A55}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tinta);min-height:100vh}
+[hidden]{display:none!important}
+.barra{background:var(--tinta);height:56px;display:flex;align-items:center;gap:8px;padding:0 20px}
+.barra b{color:#fff;font-size:15px;margin-right:16px}
+.barra a{color:#D8D4C8;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:600}
+.barra a[aria-current=page]{background:#fff;color:var(--tinta)}
+button{font:inherit;min-height:44px;border-radius:10px;border:1px solid #C9C4B6;background:#fff;color:var(--tinta);padding:0 14px;cursor:pointer}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #0F766E;outline-offset:2px}
+#v-charlas{display:grid;grid-template-columns:250px 1fr 440px;height:calc(100vh - 56px)}
+nav.lista{background:#EFECE3;padding:16px 12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+nav.lista h2,aside h2{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.cli{text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:10px;min-height:0;width:100%}
+.cli[aria-current=true]{background:#fff;border-color:var(--teal)}
+.cli b{display:block}.cli small{color:var(--gris);display:block}
+.conv{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--linea);border-right:1px solid var(--linea)}
+.cab{padding:14px 20px;border-bottom:1px solid var(--linea);background:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cab .t{flex:1;min-width:160px}.cab small{color:var(--gris)}
+.fechas{display:flex;gap:6px}.fechas button{min-height:36px;border-radius:999px;padding:0 14px}
+.fechas button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+#log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.b{max-width:75%;padding:11px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.b.a{align-self:flex-start;background:#fff;border:1px solid var(--linea);border-bottom-left-radius:4px}
+.b.c{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.dia{align-self:center;font-size:12px;color:var(--gris)}
+.prod{margin-top:10px;border:1px solid var(--linea);border-radius:12px;padding:10px 12px;background:#FBFAF6;display:flex;gap:12px;align-items:center;white-space:normal}
+.prod .t{flex:1}.prod .n{font-weight:600}.prod .d{color:var(--gris);font-size:12px}
+.chip{background:var(--teal);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.chip.g{background:#E6E2D6;color:var(--tinta)}.chip.m{background:#E6F2EF;color:#0B5A53;font-weight:600}
+.escribiendo{display:flex;gap:5px;padding:14px 16px}.escribiendo i{width:7px;height:7px;border-radius:50%;background:#A8A397;animation:p 1s infinite}
+.escribiendo i:nth-child(2){animation-delay:.15s}.escribiendo i:nth-child(3){animation-delay:.3s}
+@keyframes p{50%{opacity:.3}}@media (prefers-reduced-motion:reduce){.escribiendo i{animation:none}}
+.ctl{display:flex;gap:8px;align-items:center;padding:12px 20px;border-top:1px solid var(--linea);background:#fff;flex-wrap:wrap}
+.ctl .est{margin-left:auto;color:var(--gris);font-size:13px}
+aside{background:#fff;padding:18px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.lin{display:flex;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--linea)}
+.lin small{color:var(--gris);display:block}.lin>div{min-width:0}.lin b{white-space:nowrap}
+.tot{display:flex;justify-content:space-between}.tot.f{font-size:18px;font-weight:700;border-top:2px solid var(--tinta);padding-top:8px}
+.vacio{border:1px dashed #C9C4B6;border-radius:10px;padding:12px;color:var(--gris)}
+.recs{display:flex;gap:6px;flex-wrap:wrap}
+details{font-size:13px;color:var(--gris)}summary{cursor:pointer;min-height:32px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:10px;font-size:11px;color:var(--tinta);max-height:240px;overflow:auto}
+#v-farm{max-width:1000px;margin:0 auto;padding:28px 24px;display:flex;flex-direction:column;gap:18px}
+#v-farm h1{margin:0;font-size:24px}#v-farm .sub{color:var(--gris);margin-top:4px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap}.filtros button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+#tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.der{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.der.hecha{opacity:.55}.der .top{display:flex;gap:10px;align-items:center}.der .top .chip{margin-left:auto;background:#F6E3D8;color:#8A3B12;font-weight:600}
+.conto{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13px}
+.conto small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin-bottom:4px}
+.acc{display:flex;gap:8px;flex-wrap:wrap}
+.vacia{color:var(--gris);padding:24px;border:1px dashed #C9C4B6;border-radius:12px}
+@media (max-width:900px){#v-charlas{grid-template-columns:1fr;height:auto}.conv{height:75vh}#tarjetas{grid-template-columns:1fr}.b{max-width:90%}}
+#v-dash,#v-neg{max-width:1100px;margin:0 auto;padding:28px 24px;display:flex;flex-direction:column;gap:18px}
+#v-dash h1,#v-neg h1{margin:0;font-size:24px}.sub{color:var(--gris)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font-size:26px;color:var(--teal)}.kpi small{color:var(--gris)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.fb{display:flex;align-items:center;gap:10px;font-size:13px}.bl{width:170px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{flex:1;background:#EFECE3;border-radius:6px;height:14px}.bt i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.bv{width:92px;flex:none;text-align:right;color:var(--gris)}
+.num{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--linea);font-size:14px}
+.dias{display:flex;gap:6px;align-items:flex-end;height:110px}.dias div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:11px;color:var(--gris);height:100%}
+.dias i{display:block;width:100%;background:var(--teal);border-radius:4px 4px 0 0}
+@media (max-width:900px){.kpis,.cols{grid-template-columns:1fr 1fr}}
+.filtro{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--gris)}
+.filtro select{min-height:44px;border-radius:10px;border:1px solid #C9C4B6;padding:0 10px;background:#fff;font:inherit;color:var(--tinta)}
+.nota{color:var(--gris);font-size:13px}
+.sec{margin:8px 0 -4px;font-size:15px;font-weight:700}
+.dias i.sel{background:#D98E04}
+</style>
+</head>
+<body>
+<header class="barra"><b>Farmacias Ceibo</b><a href="/admin.html" id="n-neg" aria-current="page">Negocio</a><a href="/admin.html#charlas" id="n-charlas">Charlas guardadas</a><a href="/" style="margin-left:auto">Cambiar de rol</a></header>
+
+<div id="v-charlas">
+  <nav class="lista" aria-label="Clientes"><h2>Clientes de la demo</h2><div id="clientes"></div></nav>
+  <section class="conv">
+    <div class="cab"><div class="t"><b id="c-nombre">Elegí un cliente</b><br><small id="c-sub">Se reproduce su charla, un mensaje a la vez.</small></div><div class="fechas" id="fechas" role="group" aria-label="Charlas del cliente"></div></div>
+    <div id="log" role="log" aria-live="polite" aria-label="Conversación"></div>
+    <div class="ctl">
+      <button id="pausa" aria-label="Pausar">Pausar</button>
+      <button class="pri" id="sig">Siguiente mensaje</button>
+      <button id="reini">Ver de nuevo</button>
+      <button id="vel">Velocidad ×1</button>
+      <span class="est" id="est"></span>
+    </div>
+  </section>
+  <aside>
+    <section><h2>Tu carrito</h2><div id="lineas"></div><div id="totales"></div></section>
+    <section><h2>Lo que recordamos de vos</h2><div class="recs" id="recs"></div></section>
+  </aside>
+</div>
+
+<main id="v-neg" hidden></main>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const dinero = n => '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const oracion = s => s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '';
+const fecha = f => f.slice(8, 10) + '/' + f.slice(5, 7);
+const TIPOS = { reposicion: 'Reposición', sustituto: 'Alternativa', complemento: 'Para acompañar' };
+async function api(r) { const x = await fetch(r); if (!x.ok) throw new Error('No se pudo cargar.'); return x.json(); }
+
+let clientes = [], cliente = null, charla = null, pasos = [], p = 0, timer = null, auto = true, vel = 1, escribiendo = null;
+
+/* ---- lista y reproducción ---- */
+async function cargarLista() {
+  const cont = $('clientes'); cont.replaceChildren();
+  try { clientes = (await api('/api/charlas')).clientes; } catch (e) { clientes = []; }
+  if (!clientes.length) { cont.append(el('div', 'vacio', 'Todavía no hay charlas guardadas. Corré las conversaciones de la demo con --salida salida/demo.')); return; }
+  clientes.forEach(c => {
+    const b = el('button', 'cli'); b.dataset.id = c.cliente_id;
+    b.append(el('b', '', c.nombre), el('small', '', c.conversaciones.map(x => x.etiqueta).join(' → ')));
+    b.onclick = () => abrirCliente(c, c.conversaciones[0].id);
+    cont.append(b);
+  });
+}
+
+async function abrirCliente(c, id) {
+  cliente = c;
+  document.querySelectorAll('.cli').forEach(b => b.setAttribute('aria-current', b.dataset.id === c.cliente_id));
+  const f = $('fechas'); f.replaceChildren();
+  if (c.conversaciones.length > 1) c.conversaciones.forEach(x => {
+    const b = el('button', '', fecha(x.fecha)); b.setAttribute('aria-pressed', x.id === id);
+    b.onclick = () => abrirCliente(c, x.id); f.append(b);
+  });
+  charla = await api('/api/charlas/' + id);
+  $('c-nombre').textContent = charla.nombre;
+  $('c-sub').textContent = charla.etiqueta + ' · ' + fecha(charla.fecha);
+  pasos = [];
+  charla.turnos.forEach(t => { if (t.mensaje_cliente) pasos.push({ t: 'c', texto: t.mensaje_cliente }); pasos.push({ t: 'a', turno: t }); });
+  reiniciar();
+}
+
+function reiniciar() {
+  clearTimeout(timer); p = 0; escribiendo = null; auto = true;
+  $('log').replaceChildren(); $('log').append(el('div', 'dia', 'Charla del ' + fecha(charla.fecha)));
+  pintar({ carrito: { lineas: [] }, recuerdos: charla.turnos[0].recuerdos, tecnico: null });
+  $('pausa').textContent = 'Pausar'; $('sig').disabled = false; $('est').textContent = '';
+  mostrarEscribiendo(); programar(900);
+}
+
+function burbuja(c, texto) { const b = el('div', 'b ' + c, texto); $('log').append(b); $('log').scrollTop = $('log').scrollHeight; return b; }
+function mostrarEscribiendo() {
+  if (escribiendo) return;
+  escribiendo = el('div', 'b a escribiendo'); escribiendo.setAttribute('aria-label', 'El asistente está escribiendo');
+  escribiendo.append(el('i'), el('i'), el('i')); $('log').append(escribiendo); $('log').scrollTop = $('log').scrollHeight;
+}
+function programar(ms) { clearTimeout(timer); if (auto && p < pasos.length) timer = setTimeout(avanzar, ms / vel); }
+
+function avanzar() {
+  clearTimeout(timer);
+  if (p >= pasos.length) return fin();
+  const s = pasos[p++];
+  if (s.t === 'c') {
+    if (escribiendo) { escribiendo.remove(); escribiendo = null; }
+    burbuja('c', s.texto); mostrarEscribiendo(); programar(1000);
+  } else {
+    if (escribiendo) { escribiendo.remove(); escribiendo = null; }
+    const b = burbuja('a', s.turno.texto);
+    s.turno.tarjetas.forEach(t => {
+      const pr = el('div', 'prod'), x = el('div', 't');
+      x.append(el('div', 'n', oracion(t.descripcion)), el('div', 'd', oracion(t.marca) + ' · ' + dinero(t.precio)));
+      pr.append(x, t.en_stock ? el('span', 'chip', TIPOS[t.tipo] || 'Producto') : el('span', 'chip g', 'Sin stock')); b.append(pr);
+    });
+    $('log').scrollTop = $('log').scrollHeight;
+    pintar(s.turno);
+    if (p < pasos.length) { mostrarEscribiendo(); programar(1600); } else fin();
+  }
+}
+function fin() { clearTimeout(timer); if (escribiendo) { escribiendo.remove(); escribiendo = null; } $('sig').disabled = true; $('est').textContent = 'Fin de la charla'; }
+
+function pintar(t) {
+  const l = $('lineas'), tt = $('totales'), c = t.carrito; l.replaceChildren(); tt.replaceChildren();
+  if (!c.lineas.length) l.append(el('div', 'vacio', 'Todavía no agregó nada.'));
+  else {
+    c.lineas.forEach(x => { const f = el('div', 'lin'), i = el('div'); i.append(el('div', '', oracion(x.descripcion)), el('small', '', x.cantidad + ' × ' + dinero(x.precio_unitario) + (x.descuento_pct ? ' · −' + x.descuento_pct + ' %' : ''))); f.append(i, el('b', '', dinero(x.total))); l.append(f); });
+    const fila = (a, b, k) => { const f = el('div', 'tot ' + (k || '')); f.append(el('span', '', a), el('span', '', b)); tt.append(f); };
+    fila('Subtotal', dinero(c.subtotal)); if (c.descuento > 0) fila('Descuento', '−' + dinero(c.descuento)); fila('Total', dinero(c.total), 'f');
+  }
+  const r = $('recs'); r.replaceChildren();
+  if (!t.recuerdos.length) r.append(el('div', 'vacio', 'Todavía no hay nada guardado.')); else t.recuerdos.forEach(x => r.append(el('span', 'chip m', x)));
+}
+
+$('pausa').onclick = () => { auto = !auto; $('pausa').textContent = auto ? 'Pausar' : 'Seguir'; if (auto) programar(600); else clearTimeout(timer); };
+$('sig').onclick = () => { auto = false; $('pausa').textContent = 'Seguir'; avanzar(); };
+$('reini').onclick = () => charla && reiniciar();
+$('vel').onclick = () => { vel = vel === 1 ? 2 : 1; $('vel').textContent = 'Velocidad ×' + vel; };
+
+/* ---- panel de negocio ---- */
+const usd = n => 'US$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+function tarjeta(titulo, hijos) { const s = el('section', 'card'); s.append(el('h2', '', titulo), ...hijos); return s; }
+function kpi(valor, titulo, nota) { const k = el('div', 'kpi'); k.append(el('b', '', valor), el('span', '', titulo), el('small', '', nota || '')); return k; }
+function barra(etiqueta, valor, max, texto) { const f = el('div', 'fb'), t = el('div', 'bt'), i = el('i'); i.style.width = (max ? Math.max(2, 100 * valor / max) : 0) + '%'; t.append(i); const l = el('span', 'bl', etiqueta); l.title = etiqueta; f.append(l, t, el('span', 'bv', texto)); return f; }
+function numero(txt, valor) { const f = el('div', 'num'); f.append(el('span', '', txt), el('b', '', String(valor))); return f; }
+function grafico(lista, clave, formato, rotular, resaltar) {
+  const caja = el('div', 'dias'), max = Math.max(0, ...lista.map(x => x[clave]));
+  lista.forEach(x => { const col = el('div'), i = el('i'); i.style.height = (max ? Math.max(3, 100 * x[clave] / max) : 0) + '%'; if (x.fecha === resaltar) i.className = 'sel'; col.title = fecha(x.fecha) + ': ' + formato(x[clave]); col.append(el('span', '', rotular ? String(x[clave]) : ''), i, el('span', '', fecha(x.fecha))); caja.append(col); });
+  return caja;
+}
+const MOTIVOS = { consulta_de_salud: 'Consulta de salud', medicamento_sin_stock: 'Medicamento sin stock', medicamento_bajo_receta: 'Bajo receta' };
+const ORIGEN = { reposicion: 'Reposición del producto', complemento: 'Complemento sugerido', sustituto: 'Alternativa por falta de stock', otro: 'Otros' };
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const mesTxt = m => m === 'todos' ? 'Todo el período' : MESES[+m.slice(5) - 1] + ' ' + m.slice(0, 4);
+let selMes = 'todos', selDia = null;
+function selector(rotulo, id, opciones, actual, alCambiar) {
+  const l = el('label'), s = el('select'); l.append(rotulo + ' '); s.id = id;
+  opciones.forEach(([v, t]) => { const o = el('option', '', t); o.value = v; o.selected = v === actual; s.append(o); });
+  s.onchange = () => alCambiar(s.value); l.append(s); return l;
+}
+const fila = (...k) => { const d = el('div', 'kpis'); d.append(...k); return d; };
+const pares = (...c) => { const d = el('div', 'cols'); d.append(...c); return d; };
+async function cargarNegocio() {
+  const v = $('v-neg'); let n;
+  try { n = await api('/api/admin/negocio?mes=' + selMes + (selDia ? '&dia=' + selDia : '')); } catch (e) { v.replaceChildren(el('div', 'vacia', 'No se pudo cargar el panel.')); return; }
+  selMes = n.mes; selDia = n.dia;
+  const f = el('div', 'filtro');
+  f.append(selector('Período', 'f-mes', [['todos', 'Todo el período']].concat(n.meses.map(m => [m, mesTxt(m)])), n.mes, m => { selMes = m; selDia = null; cargarNegocio(); }));
+  if (n.dias.length) f.append(selector('Día', 'f-dia', [['todos', 'Todos los días']].concat(n.dias.map(d => [d, fecha(d)])), n.dia || 'todos', d => { selDia = d === 'todos' ? null : d; cargarNegocio(); }));
+  const c = n.charlas, vt = n.ventas, ds = n.descuentos, ct = n.contactos, co = n.costo_del_asistente, base = n.base_de_clientes;
+  const pc = c.total ? Math.round(100 * c.con_venta / c.total) : 0;
+  const activos = n.por_dia.filter(x => x.contactos || x.compras || x.costo_usd);
+  const maxo = Math.max(0, ...Object.values(vt.por_origen)), maxp = Math.max(0, ...n.top_productos.map(p => p.unidades));
+  const dm = Object.entries(n.derivaciones.por_motivo), maxm = Math.max(0, ...dm.map(([, x]) => x));
+  v.replaceChildren(
+    el('h1', '', 'Panel de negocio'), el('div', 'sub', mesTxt(n.mes) + (n.dia ? ' · día ' + fecha(n.dia) : '') + ' · ' + c.total + ' charlas'), f,
+    el('h2', 'sec', 'Compras'),
+    fila(kpi(String(c.con_venta), 'Compras hechas por el asistente', pc + ' % de las ' + c.total + ' charlas'), kpi(dinero(vt.monto_total), 'Ventas', vt.unidades + ' unidades'), kpi(dinero(ds.monto_total), 'Descuentos otorgados', c.con_descuento + ' compras con descuento · ' + ds.pct_de_las_ventas + ' % del valor'), kpi(dinero(vt.ticket_promedio), 'Compra promedio', 'por compra cerrada')),
+    pares(tarjeta('Compras por día', activos.length ? [grafico(activos, 'compras', x => x + ' compras', true, n.dia)] : [el('div', 'vacia', 'Sin compras todavía.')]),
+      tarjeta('De dónde vienen las ventas', Object.entries(vt.por_origen).filter(([, x]) => x > 0 || maxo === 0).map(([k, x]) => barra(ORIGEN[k], x, maxo, dinero(x))))),
+    tarjeta('Productos más vendidos', n.top_productos.length ? n.top_productos.map(p => barra(oracion(p.descripcion), p.unidades, maxp, p.unidades + ' u.')) : [el('div', 'vacia', 'Todavía no hay ventas.')]),
+    el('h2', 'sec', 'Contactos y bajas'),
+    fila(kpi(String(ct.total), n.dia ? 'Contactos del día' : 'Contactos del período', ct.clientes + ' clientes · ' + ct.productos_avisados + ' productos avisados'), kpi(String(ct.promedio_por_dia), 'Promedio de contactos por día', 'sobre ' + ct.total_periodo + ' contactos del período'), kpi(String(n.bajas.total), 'Bajas de contacto', 'pidieron no recibir más mensajes'), kpi(base ? base.aceptan_contacto + ' de ' + base.total : '—', 'Clientes que aceptan mensajes', base ? base.pct + ' % de la base' : '')),
+    tarjeta('Contactos por día', ct.por_dia.length ? [grafico(ct.por_dia, 'contactos', x => x + ' contactos', true, n.dia)] : [el('div', 'vacia', 'Todavía no se calcularon los contactos.')]),
+    pares(tarjeta('Quiénes pidieron la baja', n.bajas.clientes.length ? n.bajas.clientes.map(b => numero(b.nombre, fecha(b.fecha))) : [el('div', 'vacia', 'Nadie pidió la baja en el período.')]),
+      tarjeta('Derivaciones al farmacéutico · ' + n.derivaciones.total, dm.length ? dm.map(([k, x]) => barra(MOTIVOS[k] || k, x, maxm, String(x))) : [el('div', 'vacia', 'Sin derivaciones en el período.')])),
+    el('h2', 'sec', 'Clientes y costos'),
+    fila(kpi(usd(co.total_usd), 'Costo total del asistente', 'de las ' + c.total + ' charlas'), kpi(usd(co.por_charla_usd), 'Costo por charla', 'promedio'), kpi(usd(co.por_venta_usd), 'Costo por compra cerrada', 'promedio'), kpi(String(n.clientes_nuevos.total), 'Clientes nuevos registrados', n.clientes_nuevos.con_compra + ' ya compraron · ' + n.avisos_de_stock + ' esperan stock')),
+    tarjeta('Costo del asistente por día', activos.length ? [grafico(activos, 'costo_usd', x => usd(x), false, n.dia)] : [el('div', 'vacia', 'Sin datos.')]),
+    el('div', 'nota', 'Las charlas son las guardadas de la demo y las del chat en vivo; los contactos los calcula el código sobre toda la base de clientes. Con un día elegido, todos los números son de ese día; los gráficos muestran todos los días y resaltan el elegido. En el chat en vivo cuenta como compra solo lo que se compró.'));
+}
+
+function vista() {
+  const ch = location.hash === '#charlas';
+  $('v-charlas').hidden = !ch; $('v-neg').hidden = ch;
+  $('n-neg').toggleAttribute('aria-current', !ch); $('n-charlas').toggleAttribute('aria-current', ch);
+  $('n-neg').getAttribute('aria-current') === '' && $('n-neg').setAttribute('aria-current', 'page');
+  $('n-charlas').getAttribute('aria-current') === '' && $('n-charlas').setAttribute('aria-current', 'page');
+  if (!ch) cargarNegocio();
+}
+window.onhashchange = vista;
+cargarLista().then(vista);
+</script>
+</body>
+</html>

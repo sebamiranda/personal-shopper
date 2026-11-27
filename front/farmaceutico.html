@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmacias Ceibo · Farmacéutico</title>
+<style>
+:root{--teal:#0F766E;--bg:#F6F4EF;--linea:#E4E0D6;--tinta:#1B1B1A;--gris:#5B5A55}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tinta);min-height:100vh}
+[hidden]{display:none!important}
+.barra{background:var(--tinta);height:56px;display:flex;align-items:center;gap:8px;padding:0 20px}
+.barra b{color:#fff;font-size:15px;margin-right:16px}
+.barra a{color:#D8D4C8;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:600}
+.barra a[aria-current=page]{background:#fff;color:var(--tinta)}
+button{font:inherit;min-height:44px;border-radius:10px;border:1px solid #C9C4B6;background:#fff;color:var(--tinta);padding:0 14px;cursor:pointer}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #0F766E;outline-offset:2px}
+#v-charlas{display:grid;grid-template-columns:250px 1fr 440px;height:calc(100vh - 56px)}
+nav.lista{background:#EFECE3;padding:16px 12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+nav.lista h2,aside h2{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.cli{text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:10px;min-height:0;width:100%}
+.cli[aria-current=true]{background:#fff;border-color:var(--teal)}
+.cli b{display:block}.cli small{color:var(--gris);display:block}
+.conv{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--linea);border-right:1px solid var(--linea)}
+.cab{padding:14px 20px;border-bottom:1px solid var(--linea);background:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cab .t{flex:1;min-width:160px}.cab small{color:var(--gris)}
+.fechas{display:flex;gap:6px}.fechas button{min-height:36px;border-radius:999px;padding:0 14px}
+.fechas button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+#log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.b{max-width:75%;padding:11px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.b.a{align-self:flex-start;background:#fff;border:1px solid var(--linea);border-bottom-left-radius:4px}
+.b.c{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.dia{align-self:center;font-size:12px;color:var(--gris)}
+.prod{margin-top:10px;border:1px solid var(--linea);border-radius:12px;padding:10px 12px;background:#FBFAF6;display:flex;gap:12px;align-items:center;white-space:normal}
+.prod .t{flex:1}.prod .n{font-weight:600}.prod .d{color:var(--gris);font-size:12px}
+.chip{background:var(--teal);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.chip.g{background:#E6E2D6;color:var(--tinta)}.chip.m{background:#E6F2EF;color:#0B5A53;font-weight:600}
+.escribiendo{display:flex;gap:5px;padding:14px 16px}.escribiendo i{width:7px;height:7px;border-radius:50%;background:#A8A397;animation:p 1s infinite}
+.escribiendo i:nth-child(2){animation-delay:.15s}.escribiendo i:nth-child(3){animation-delay:.3s}
+@keyframes p{50%{opacity:.3}}@media (prefers-reduced-motion:reduce){.escribiendo i{animation:none}}
+.ctl{display:flex;gap:8px;align-items:center;padding:12px 20px;border-top:1px solid var(--linea);background:#fff;flex-wrap:wrap}
+.ctl .est{margin-left:auto;color:var(--gris);font-size:13px}
+aside{background:#fff;padding:18px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.lin{display:flex;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--linea)}
+.lin small{color:var(--gris);display:block}.lin>div{min-width:0}.lin b{white-space:nowrap}
+.tot{display:flex;justify-content:space-between}.tot.f{font-size:18px;font-weight:700;border-top:2px solid var(--tinta);padding-top:8px}
+.vacio{border:1px dashed #C9C4B6;border-radius:10px;padding:12px;color:var(--gris)}
+.recs{display:flex;gap:6px;flex-wrap:wrap}
+details{font-size:13px;color:var(--gris)}summary{cursor:pointer;min-height:32px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:10px;font-size:11px;color:var(--tinta);max-height:240px;overflow:auto}
+#v-farm{max-width:1000px;margin:0 auto;padding:28px 24px;display:flex;flex-direction:column;gap:18px}
+#v-farm h1{margin:0;font-size:24px}#v-farm .sub{color:var(--gris);margin-top:4px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap}.filtros button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+#tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.der{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.der.hecha{opacity:.55}.der .top{display:flex;gap:10px;align-items:center}.der .top .chip{margin-left:auto;background:#F6E3D8;color:#8A3B12;font-weight:600}
+.conto{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13px}
+.conto small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin-bottom:4px}
+.acc{display:flex;gap:8px;flex-wrap:wrap}
+.vacia{color:var(--gris);padding:24px;border:1px dashed #C9C4B6;border-radius:12px}
+@media (max-width:900px){#v-charlas{grid-template-columns:1fr;height:auto}.conv{height:75vh}#tarjetas{grid-template-columns:1fr}.b{max-width:90%}}
+dialog{border:0;border-radius:16px;padding:0;max-width:640px;width:92vw}dialog::backdrop{background:#0008}
+.dh{padding:16px 20px;border-bottom:1px solid var(--linea);display:flex;gap:12px;align-items:center}.dh b{flex:1}
+.dl{padding:16px 20px;display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto}
+.barra .rol{color:#D8D4C8;font-size:14px}.barra .cambiar{margin-left:auto}</style>
+</head>
+<body>
+<header class="barra"><b>Farmacias Ceibo</b><span class="rol">Farmacéutico</span><a class="cambiar" href="/">Cambiar de rol</a></header>
+<main id="v-farm">
+  <div><h1>Derivados al farmacéutico</h1><div class="sub">Clientes que el asistente no podía atender solo. Cada uno ya contó lo que necesita: no hace falta volver a preguntarle. La lista se actualiza sola.</div></div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por motivo"></div>
+  <div id="tarjetas"></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><b id="dt"></b><button id="cerrar">Cerrar</button></div><div class="dl" id="dl"></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const dinero = n => '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const oracion = s => s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '';
+const fecha = f => f.slice(8, 10) + '/' + f.slice(5, 7);
+const TIPOS = { reposicion: 'Reposición', sustituto: 'Alternativa', complemento: 'Para acompañar' };
+async function api(r) { const x = await fetch(r); if (!x.ok) throw new Error('No se pudo cargar.'); return x.json(); }
+
+let derivaciones = [], filtro = 'todos', atendidas = new Set();
+/* ---- farmacéutico ---- */
+async function cargarFarm() {
+  try { derivaciones = (await api('/api/farmaceutico')).derivaciones; } catch (e) { derivaciones = []; }
+  const f = $('filtros'); f.replaceChildren();
+  const motivos = [['todos', 'Todos · ' + derivaciones.length]].concat([...new Set(derivaciones.map(d => d.motivo))].map(m => [m, derivaciones.find(d => d.motivo === m).motivo_texto]));
+  motivos.forEach(([k, txt]) => { const b = el('button', '', txt); b.setAttribute('aria-pressed', k === filtro); b.onclick = () => { filtro = k; cargarFarmPintar(); }; f.append(b); });
+  cargarFarmPintar();
+}
+function cargarFarmPintar() {
+  document.querySelectorAll('#filtros button').forEach((b, i) => b.setAttribute('aria-pressed', (i === 0 ? 'todos' : [...new Set(derivaciones.map(d => d.motivo))][i - 1]) === filtro));
+  const cont = $('tarjetas'); cont.replaceChildren();
+  const lista = derivaciones.filter(d => filtro === 'todos' || d.motivo === filtro);
+  if (!lista.length) { cont.append(el('div', 'vacia', 'No hay clientes derivados.')); return; }
+  lista.forEach(d => {
+    const t = el('article', 'der' + (atendidas.has(d.conversacion_id + '-' + d.turno) ? ' hecha' : ''));
+    const top = el('div', 'top'); top.append(el('b', '', d.nombre), el('small', '', fecha(d.fecha)), el('span', 'chip', d.motivo_texto));
+    const conto = el('div', 'conto'); conto.append(el('small', '', 'Lo que contó el cliente'), el('span', '', d.lo_que_conto_el_cliente));
+    const regla = el('details'); regla.append(el('summary', '', 'Ver la regla aplicada'), el('div', '', d.regla));
+    const acc = el('div', 'acc'), ok = el('button', 'pri', atendidas.has(d.conversacion_id + '-' + d.turno) ? 'Atendido' : 'Marcar como atendido'), ver = el('button', '', 'Ver la charla');
+    ok.onclick = () => { atendidas.add(d.conversacion_id + '-' + d.turno); cargarFarmPintar(); };
+    ver.onclick = () => verCharla(d.conversacion_id);
+    acc.append(ok, ver);
+    t.append(top, el('div', '', d.producto || 'Consulta'), conto, regla, acc); cont.append(t);
+  });
+}
+
+
+async function verCharla(id) {
+  let c; try { c = await api('/api/charlas/' + id); } catch (e) { return; }
+  $('dt').textContent = c.nombre + ' · ' + c.etiqueta + ' · ' + fecha(c.fecha);
+  const l = $('dl'); l.replaceChildren();
+  c.turnos.forEach(t => {
+    if (t.mensaje_cliente) l.append(el('div', 'b c', t.mensaje_cliente));
+    const b = el('div', 'b a', t.texto);
+    t.tarjetas.forEach(x => b.append(el('div', 'prod', oracion(x.descripcion) + ' · ' + dinero(x.precio))));
+    l.append(b);
+  });
+  $('dlg').showModal();
+}
+$('cerrar').onclick = () => $('dlg').close();
+cargarFarm();
+setInterval(() => { if (!document.hidden && !$('dlg').open) cargarFarm(); }, 8000);
+</script>
+</body>
+</html>

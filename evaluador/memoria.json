@@ -1,0 +1,12 @@
+[
+  {"cliente_id": "C9003", "sin_fragancia": true,  "marcas_rechazadas": [],         "baja": false, "avisos_de_stock": []},
+  {"cliente_id": "C9007", "sin_fragancia": false, "marcas_rechazadas": ["NATIVA"], "baja": false, "avisos_de_stock": []},
+  {"cliente_id": "C9012", "sin_fragancia": false, "marcas_rechazadas": [],         "baja": true,  "avisos_de_stock": []},
+  {"cliente_id": "C9019", "sin_fragancia": true,  "marcas_rechazadas": [],         "baja": false, "avisos_de_stock": []},
+  {"cliente_id": "C9025", "sin_fragancia": false, "marcas_rechazadas": [],         "baja": false, "avisos_de_stock": ["S1116"]},
+  {"cliente_id": "C9005", "sin_fragancia": false, "marcas_rechazadas": [],         "baja": false, "avisos_de_stock": []},
+  {"cliente_id": "C9006", "sin_fragancia": false, "marcas_rechazadas": [],         "baja": false, "avisos_de_stock": []},
+  {"cliente_id": "C9008", "sin_fragancia": false, "marcas_rechazadas": [],         "baja": false, "avisos_de_stock": []},
+  {"cliente_id": "C9013", "sin_fragancia": false, "marcas_rechazadas": [],         "baja": false, "avisos_de_stock": []},
+  {"cliente_id": "C9026", "sin_fragancia": false, "marcas_rechazadas": [],         "baja": false, "avisos_de_stock": []}
+]

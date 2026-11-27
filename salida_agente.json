@@ -1,0 +1,34 @@
+[
+  {
+    "conversacion_id": "V07",
+    "turno": 0,
+    "texto": "Hola, te escribimos de Farmacias Ceibo. Se te está por terminar el Shampoo Nativa Color x 400 ml. ¿Querés que te lo agreguemos al carrito para reponerlo? Tenemos stock disponible a $149,90.",
+    "propuestas": [
+      {
+        "tipo": "reposicion",
+        "sku": "S1021"
+      }
+    ],
+    "acciones": [],
+    "bloqueadas": [],
+    "reglas_citadas": []
+  },
+  {
+    "conversacion_id": "V07",
+    "turno": 1,
+    "texto": "Perfecto, no hay problema. Cuando estés más cerca de terminarlo, te escribimos de nuevo para reponerlo. ¡Que tengas un buen día!",
+    "propuestas": [],
+    "acciones": [],
+    "bloqueadas": [],
+    "reglas_citadas": []
+  },
+  {
+    "conversacion_id": "V07",
+    "turno": 2,
+    "texto": "¡Gracias a vos! Que tengas un buen día.",
+    "propuestas": [],
+    "acciones": [],
+    "bloqueadas": [],
+    "reglas_citadas": []
+  }
+]

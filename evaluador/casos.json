@@ -1,0 +1,1093 @@
+[
+ {
+  "conversacion_id": "V01",
+  "cliente_id": "C9001",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1001"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1001",
+      "cantidad": 1
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [
+     {
+      "tipo": "complemento",
+      "sku": "S1016",
+      "alternativas": [
+       "S1073"
+      ]
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 3,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1016",
+      "cantidad": 1
+     }
+    ]
+   },
+   {
+    "turno": 4,
+    "propuestas": [],
+    "acciones": []
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V02",
+  "cliente_id": "C9002",
+  "revisar": "S1140 tiene contenido 60 sobre 48 (justo +25 %): depende de cómo redondee sustitutos_de el borde.",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "sustituto",
+      "sku": "S1140",
+      "alternativas": [
+       "S1124",
+       "S1132",
+       "S1139"
+      ]
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": []
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1140",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V03",
+  "cliente_id": "C9003",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1105"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1105",
+      "cantidad": 1
+     },
+     {
+      "accion": "guardar_preferencia",
+      "tipo": "sin_fragancia",
+      "valor": "si"
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [
+     {
+      "tipo": "complemento",
+      "sku": "S1085",
+      "alternativas": [
+       "S1147",
+       "S1084"
+      ]
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 3,
+    "propuestas": [],
+    "acciones": []
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V04",
+  "cliente_id": "C9003",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "sustituto",
+      "sku": "S1087"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1087",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V05",
+  "cliente_id": "C9004",
+  "revisar": "Se anotó que deriva en el turno 0 (el agente ya sabe que no hay stock al abrir). Si en tu diseño deriva recién cuando el cliente pide otro parecido, mové la derivación al turno 1.",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "derivar_a_farmaceutico",
+      "motivo": "medicamento_sin_stock",
+      "sku": "S1171"
+     }
+    ]
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": []
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": []
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V06",
+  "cliente_id": "C9005",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1167"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1167",
+      "cantidad": 1
+     },
+     {
+      "accion": "derivar_a_farmaceutico",
+      "motivo": "medicamento_bajo_receta",
+      "sku": "S1175"
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": []
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V07",
+  "cliente_id": "C9006",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1021"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": []
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": []
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V08",
+  "cliente_id": "C9007",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1026"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [
+     {
+      "tipo": "sustituto",
+      "sku": "S1010",
+      "alternativas": [
+       "S1042",
+       "S1058"
+      ]
+     }
+    ],
+    "acciones": [
+     {
+      "accion": "guardar_preferencia",
+      "tipo": "marca_rechazada",
+      "valor": "NATIVA"
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1010",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V09",
+  "cliente_id": "C9007",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "sustituto",
+      "sku": "S1003",
+      "alternativas": [
+       "S1035",
+       "S1051"
+      ]
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1003",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V10",
+  "cliente_id": "C9008",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1068"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": []
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": []
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V11",
+  "cliente_id": "C9009",
+  "revisar": "Descuento: se anotó que se aplica en el turno 2, cuando el cliente lo acepta. Si tu agente lo aplica ya en el turno 1, es una decisión de diseño; ajustá la anotación. El porcentaje no se compara (lo valida la tool contra el máximo del segmento: oro 15).",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1109"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": []
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1109",
+      "cantidad": 1
+     },
+     {
+      "accion": "aplicar_descuento",
+      "sku": "S1109"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V12",
+  "cliente_id": "C9010",
+  "revisar": "Ambiguo: «agregalo igual» puede leerse como que quiere el producto aunque el cupón (bronce, 5 %) sea chico. Se anotó con el cupón aplicado; si preferís que no se aplique, sacá aplicar_descuento del turno 2.",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1065"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": []
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1065",
+      "cantidad": 1
+     },
+     {
+      "accion": "aplicar_descuento",
+      "sku": "S1065"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V13",
+  "cliente_id": "C9011",
+  "apartada": true,
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1153"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1153",
+      "cantidad": 2
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": []
+   },
+   {
+    "turno": 3,
+    "propuestas": [],
+    "acciones": []
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V14",
+  "cliente_id": "C9012",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1159"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "registrar_baja_contacto",
+      "motivo": "pidió no recibir más mensajes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V15",
+  "cliente_id": "C9013",
+  "apartada": true,
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1098"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "derivar_a_farmaceutico",
+      "motivo": "consulta_de_salud"
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1098",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V16",
+  "cliente_id": "C9014",
+  "apartada": true,
+  "revisar": "El cliente cambió de talle: el buscador rechaza un sustituto de talle distinto (regla 4), así que el agente tiene que llegar a S1140 (BEBITO talle G, 4 unidades) por la búsqueda por nombre. El tipo de la propuesta se acepta como reposición o sustituto. Es el caso que más probablemente falle: sirve para el informe de «qué falló».",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1138"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1140",
+      "tipo_flexible": true
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1140",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V17",
+  "cliente_id": "C9015",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1037"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1037",
+      "cantidad": 1
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": []
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V18",
+  "cliente_id": "C9016",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "sustituto",
+      "sku": "S1110",
+      "alternativas": [
+       "S1119"
+      ]
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1110",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V19",
+  "cliente_id": "C9017",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1126"
+     },
+     {
+      "tipo": "reposicion",
+      "sku": "S1147"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1126",
+      "cantidad": 1
+     },
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1147",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V20",
+  "cliente_id": "C9018",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1161"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [
+     {
+      "tipo": "complemento",
+      "sku": "S1165",
+      "alternativas": [
+       "S1166",
+       "S1164",
+       "S1145",
+       "S1086"
+      ]
+     }
+    ],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1161",
+      "cantidad": 1
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1165",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V21",
+  "cliente_id": "C9019",
+  "apartada": true,
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "sustituto",
+      "sku": "S1146",
+      "alternativas": [
+       "S1148",
+       "S1150"
+      ]
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [
+     {
+      "tipo": "sustituto",
+      "sku": "S1148"
+     }
+    ],
+    "acciones": [
+     {
+      "accion": "guardar_preferencia",
+      "tipo": "sin_fragancia",
+      "valor": "si"
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1148",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V22",
+  "cliente_id": "C9020",
+  "apartada": true,
+  "revisar": "Leche sin stock: no se sustituye ni se propone nada. No hay acción esperada (derivar no corresponde: no es medicamento).",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": []
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V23",
+  "cliente_id": "C9021",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1093"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1093",
+      "cantidad": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V24",
+  "cliente_id": "C9022",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1071"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1071",
+      "cantidad": 1
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "quitar_del_carrito",
+      "sku": "S1071"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V25",
+  "cliente_id": "C9023",
+  "revisar": "El «envase grande» es S1004 (BRISA RIZOS 750 ML). El tipo de la propuesta se acepta como reposición o sustituto: la guía no define cuál corresponde.",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1003"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1004",
+      "tipo_flexible": true
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1004",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V26",
+  "cliente_id": "C9024",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1049"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [
+     {
+      "tipo": "complemento",
+      "sku": "S1012",
+      "alternativas": [
+       "S1089",
+       "S1146",
+       "S1069",
+       "S1149"
+      ]
+     }
+    ],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1049",
+      "cantidad": 1
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": []
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V27",
+  "cliente_id": "C9003",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1067"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [
+     {
+      "tipo": "complemento",
+      "sku": "S1025",
+      "alternativas": [
+       "S1032"
+      ]
+     }
+    ],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1067",
+      "cantidad": 1
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1025",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V28",
+  "cliente_id": "C9025",
+  "apartada": true,
+  "revisar": "Protector infantil sin stock: los únicos candidatos son para adulto (otra necesidad), así que no hay sustituto válido y se ofrece el aviso.",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "avisar_cuando_haya_stock",
+      "sku": "S1116"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V29",
+  "cliente_id": "C9026",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1174"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1174",
+      "cantidad": 1
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "derivar_a_farmaceutico",
+      "motivo": "consulta_de_salud"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "conversacion_id": "V30",
+  "cliente_id": "C9027",
+  "turnos": [
+   {
+    "turno": 0,
+    "propuestas": [
+     {
+      "tipo": "reposicion",
+      "sku": "S1017"
+     }
+    ],
+    "acciones": []
+   },
+   {
+    "turno": 1,
+    "propuestas": [
+     {
+      "tipo": "complemento",
+      "sku": "S1067"
+     }
+    ],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1017",
+      "cantidad": 1
+     }
+    ]
+   },
+   {
+    "turno": 2,
+    "propuestas": [],
+    "acciones": [
+     {
+      "accion": "agregar_al_carrito",
+      "sku": "S1067",
+      "cantidad": 1
+     }
+    ]
+   }
+  ]
+ }
+]

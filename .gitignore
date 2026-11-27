@@ -1,0 +1,29 @@
+# Entorno y secretos
+.env
+.venv/
+venv/
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bases generadas (se recrean con `python src/db.py cargar`)
+datos/ceibo.db
+estado/estado.db
+estado/estado.db.bak
+
+# Resultados de corridas
+salida/
+
+# Material del curso (dejalo así si publicás solo el código)
+datos/*.csv
+conversaciones/
+
+# Editor y sistema
+.vscode/
+.DS_Store
+Thumbs.db
+comandos.txt
+salida_*.txt

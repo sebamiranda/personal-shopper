@@ -1,0 +1,191 @@
+{
+  "conversacion_id": "V04",
+  "cliente_id": "C9003",
+  "fecha": "2026-10-13",
+  "skus": [
+    "S1075"
+  ],
+  "turnos": [
+    {
+      "conversacion_id": "V04",
+      "turno": 0,
+      "mensaje_cliente": null,
+      "texto": "Hola, te escribimos de Farmacias Ceibo. El jabón líquido Pureza Neutro de 500 ml está agotado en este momento. Te proponemos como reemplazo el jabón líquido Aquaviva Neutro de 500 ml, sin fragancia como pediste, a $164,90. ¿Querés que lo agregue a tu carrito?",
+      "propuestas": [
+        {
+          "tipo": "sustituto",
+          "sku": "S1087"
+        }
+      ],
+      "acciones": [],
+      "bloqueadas": [],
+      "reglas_citadas": [
+        "Regla 1 (El contacto)",
+        "Regla 4 (Sustitutos)",
+        "Regla 6 (Preferencias del cliente)"
+      ],
+      "revisiones": [],
+      "uso": {
+        "llamadas": 6,
+        "segundos": 10.41,
+        "entrada": 8850,
+        "salida": 1074,
+        "cache_lectura": 16851,
+        "cache_escritura": 0,
+        "costo_usd": 0.001591,
+        "por_agente": {
+          "conversador": {
+            "llamadas": 3,
+            "segundos": 4.69,
+            "entrada": 1763,
+            "salida": 605,
+            "cache_lectura": 16851,
+            "cache_escritura": 0,
+            "costo_usd": 0.000647
+          },
+          "buscador": {
+            "llamadas": 2,
+            "segundos": 4.34,
+            "entrada": 5670,
+            "salida": 317,
+            "cache_lectura": 0,
+            "cache_escritura": 0,
+            "costo_usd": 0.000726
+          },
+          "revisor": {
+            "llamadas": 1,
+            "segundos": 1.38,
+            "entrada": 1417,
+            "salida": 152,
+            "cache_lectura": 0,
+            "cache_escritura": 0,
+            "costo_usd": 0.000218
+          }
+        },
+        "por_tool": {
+          "consultar_producto": {
+            "llamadas": 1,
+            "segundos": 0.01
+          },
+          "consultar_preferencias": {
+            "llamadas": 1,
+            "segundos": 0.0
+          }
+        }
+      },
+      "alertas": []
+    },
+    {
+      "conversacion_id": "V04",
+      "turno": 1,
+      "mensaje_cliente": "Sí, dale, mandame ese.",
+      "texto": "Listo, agregamos el jabón líquido Aquaviva Neutro de 500 ml a tu carrito (1 unidad, $164,90). ¡Gracias por tu compra!",
+      "propuestas": [],
+      "acciones": [
+        {
+          "accion": "agregar_al_carrito",
+          "sku": "S1087",
+          "cantidad": 1,
+          "tipo": null,
+          "valor": null,
+          "motivo": null,
+          "detalle": null
+        }
+      ],
+      "bloqueadas": [],
+      "reglas_citadas": [
+        "Regla 2 (Nada se agrega sin confirmación)"
+      ],
+      "revisiones": [],
+      "uso": {
+        "llamadas": 3,
+        "segundos": 3.46,
+        "entrada": 4165,
+        "salida": 301,
+        "cache_lectura": 11234,
+        "cache_escritura": 0,
+        "costo_usd": 0.000679,
+        "por_agente": {
+          "conversador": {
+            "llamadas": 2,
+            "segundos": 2.02,
+            "entrada": 2774,
+            "salida": 174,
+            "cache_lectura": 11234,
+            "cache_escritura": 0,
+            "costo_usd": 0.000477
+          },
+          "revisor": {
+            "llamadas": 1,
+            "segundos": 1.44,
+            "entrada": 1391,
+            "salida": 127,
+            "cache_lectura": 0,
+            "cache_escritura": 0,
+            "costo_usd": 0.000203
+          }
+        },
+        "por_tool": {
+          "agregar_al_carrito": {
+            "llamadas": 1,
+            "segundos": 0.0
+          }
+        }
+      },
+      "alertas": []
+    }
+  ],
+  "uso": {
+    "llamadas": 9,
+    "segundos": 13.87,
+    "entrada": 13015,
+    "salida": 1375,
+    "cache_lectura": 28085,
+    "cache_escritura": 0,
+    "costo_usd": 0.00227,
+    "por_agente": {
+      "conversador": {
+        "llamadas": 5,
+        "segundos": 6.71,
+        "entrada": 4537,
+        "salida": 779,
+        "cache_lectura": 28085,
+        "cache_escritura": 0,
+        "costo_usd": 0.001124
+      },
+      "buscador": {
+        "llamadas": 2,
+        "segundos": 4.34,
+        "entrada": 5670,
+        "salida": 317,
+        "cache_lectura": 0,
+        "cache_escritura": 0,
+        "costo_usd": 0.000726
+      },
+      "revisor": {
+        "llamadas": 2,
+        "segundos": 2.82,
+        "entrada": 2808,
+        "salida": 279,
+        "cache_lectura": 0,
+        "cache_escritura": 0,
+        "costo_usd": 0.000421
+      }
+    },
+    "por_tool": {
+      "consultar_producto": {
+        "llamadas": 1,
+        "segundos": 0.01
+      },
+      "consultar_preferencias": {
+        "llamadas": 1,
+        "segundos": 0.0
+      },
+      "agregar_al_carrito": {
+        "llamadas": 1,
+        "segundos": 0.0
+      }
+    }
+  },
+  "segundos_reales": 15.42
+}
